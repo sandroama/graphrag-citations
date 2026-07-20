@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "graphrag-citations — GraphRAG + Citation-Grounded QA"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Amaglobeli
+    given-names: Sandro
+    affiliation: Northeastern University
+date-released: 2026-04-28
+license: MIT
+url: "https://github.com/sandroama/graphrag-citations"
+version: "0.1.0"
+abstract: >-
+  A retrieval system that builds an entity-relationship graph from a corpus,
+  uses graph-aware retrieval for multi-hop questions, and verifies that every
+  cited claim is supported by the cited evidence. Built around four
+  pre-registered research questions covering multi-hop QA accuracy,
+  citation faithfulness, GraphRAG underperformance modes, and reranker
+  contribution.
+keywords:
+  - graph rag
+  - knowledge graph
+  - multi-hop question answering
+  - citation grounding
+  - hallucination evaluation
+  - retrieval augmented generation
+references:
+  - type: misc
+    authors:
+      - name: Microsoft Research
+    title: "Project GraphRAG"
+    year: 2024
+    url: "https://www.microsoft.com/en-us/research/project/graphrag/"
+  - type: article
+    authors:
+      - family-names: Yang
+        given-names: Zhilin
+    title: "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering"
+    year: 2018
+    url: "https://hotpotqa.github.io/"
+  - type: article
+    title: "ALCE: Citation Faithfulness Evaluation"
+    year: 2023
+    url: "https://arxiv.org/abs/2305.14627"

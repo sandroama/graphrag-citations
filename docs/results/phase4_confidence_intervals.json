@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "n_questions": 20,
+    "n_questions_graphrag_cited": 14,
+    "n_questions_flat_cited": 20,
+    "n_bootstrap_requested": 20000,
+    "seed": 0,
+    "method": "Paired percentile bootstrap over questions (resample question indices with replacement; recompute both variants on each resample). Aggregates verified against the canonical phase4_multi_hop.json before bootstrapping.",
+    "deterministic_pipeline": true,
+    "source_results": "docs/results/phase4_multi_hop.json",
+    "fixture_warning": "No synthetic data. Per-question values are recomputed by the deterministic Phase-4 pipeline and reproduce the canonical means to within 1e-06."
+  },
+  "citation_precision_delta": {
+    "flat_mean": 0.2313,
+    "graphrag_mean": 0.4915,
+    "committed_flat": 0.23125,
+    "committed_graphrag": 0.4914965986394558,
+    "point_estimate": 0.2602,
+    "ci95_low": 0.0905,
+    "ci95_high": 0.456,
+    "ci95_width": 0.3655,
+    "n_bootstrap": 20000
+  },
+  "substring_accuracy_delta": {
+    "flat_mean": 1.0,
+    "graphrag_mean": 0.5,
+    "committed_flat": 1.0,
+    "committed_graphrag": 0.5,
+    "point_estimate": -0.5,
+    "ci95_low": -0.7,
+    "ci95_high": -0.3,
+    "ci95_width": 0.4,
+    "n_bootstrap": 20000
+  }
+}

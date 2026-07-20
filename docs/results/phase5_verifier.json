@@ -1,0 +1,18 @@
+[
+  {
+    "verifier": "heuristic (token-overlap)",
+    "n_claims": 44,
+    "n_supported": 29,
+    "claim_support_rate": 0.6590909090909091,
+    "unsupported_claim_rate": 0.3409090909090909,
+    "total_latency_ms": 0.4
+  },
+  {
+    "verifier": "DeBERTa-v3-MNLI",
+    "n_claims": 44,
+    "n_supported": 28,
+    "claim_support_rate": 0.6363636363636364,
+    "unsupported_claim_rate": 0.36363636363636365,
+    "total_latency_ms": 9022.0
+  }
+]

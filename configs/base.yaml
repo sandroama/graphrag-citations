@@ -1,0 +1,48 @@
+# Base config — Hydra-compatible. Override per-experiment.
+
+defaults:
+  - _self_
+
+project:
+  name: graphrag-citations
+  data_dir: ./data
+  cache_dir: ~/.cache/huggingface
+
+ingestion:
+  corpus_dir: ./data/corpus
+  doc_extensions: [.txt, .md, .jsonl]
+  chunk_size_tokens: 800
+  chunk_overlap_tokens: 100
+
+extraction:
+  backend: mock                 # mock | openai | anthropic | hf
+  openai_model: gpt-4o-mini
+  anthropic_model: claude-haiku-4-5-20251001
+  enable_coref: false           # Phase 3 toggle
+
+graph:
+  store: networkx               # networkx | neo4j
+  persist_path: ./data/graph.json
+  community_detection: leiden   # not used in Phase 1
+  community_summary_enabled: false
+
+retrieval:
+  embedding_model: BAAI/bge-large-en-v1.5
+  reranker_model: BAAI/bge-reranker-base
+  top_k_dense: 10
+  top_k_graph: 10
+  top_k_after_rerank: 5
+
+generation:
+  backend: mock
+  temperature: 0.1
+  max_tokens: 512
+
+verification:
+  enabled: true
+  nli_model: cross-encoder/nli-deberta-v3-base
+  threshold: 0.5
+
+evaluation:
+  multi_hop_set: hotpot_qa      # placeholder; Phase 4 wires real datasets
+  citation_set: alce            # placeholder

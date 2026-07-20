@@ -1,0 +1,11 @@
+# Self-contained deps for the Space (app.py adds ../src to sys.path, so the
+# graphrag package itself is NOT pip-installed — only third-party imports).
+# Transitive third-party surface of dashboard/app.py: streamlit, pandas,
+# networkx, rank-bm25 (verified by AST walk over the imported graphrag modules).
+# HF Spaces reads requirements.txt from the Space repo ROOT — copy this file
+# there when deploying (see DEPLOYMENT.md).
+streamlit>=1.39.0
+pandas>=2.2.0
+networkx>=3.3
+rank-bm25>=0.2.2
+streamlit-agraph>=0.0.45  # lazy-imported (try-guarded) graph viz — the demo's centerpiece
