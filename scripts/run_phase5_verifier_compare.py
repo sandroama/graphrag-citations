@@ -86,7 +86,9 @@ def main() -> int:
     out_json.write_text(json.dumps(rows, indent=2))
 
     md = ["# Phase 5 — RQ-H2 verifier comparison\n"]
-    md.append("| Verifier | N claims | Supported | Support rate | Unsupported rate | Latency (ms) |")
+    md.append(
+        "| Verifier | N claims | Supported | Support rate | Unsupported rate | Latency (ms) |"
+    )
     md.append("|---|---|---|---|---|---|")
     for r in rows:
         md.append(

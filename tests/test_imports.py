@@ -19,6 +19,4 @@ def test_subpackages_importable():
         verification,
     )
 
-    assert all(
-        [api, evaluation, extraction, generation, graph, ingestion, retrieval, verification]
-    )
+    assert all([api, evaluation, extraction, generation, graph, ingestion, retrieval, verification])

@@ -125,17 +125,24 @@ with st.sidebar:
     st.caption("Tune retrieval and verification, then run the demo in the first tab.")
     top_k = st.slider(
         "Retrieval top-k",
-        1, 20, 8,
+        1,
+        20,
+        8,
         help="How many graph edges (or documents) to retrieve per question.",
     )
     coverage_threshold = st.slider(
         "Coverage threshold (verifier)",
-        0.0, 1.0, 0.7, step=0.05,
+        0.0,
+        1.0,
+        0.7,
+        step=0.05,
         help="Minimum source overlap for a claim to count as supported. Higher = stricter.",
     )
     depth = st.slider(
         "Graph traversal depth",
-        1, 3, 1,
+        1,
+        3,
+        1,
         help="Number of hops to expand from anchor entities. Higher = more multi-hop reach.",
     )
 
@@ -221,7 +228,9 @@ with tab_demo:
     use_default = st.toggle("Use the semiconductor preset corpus", value=True)
     if use_default:
         docs = list(SEMICONDUCTOR_CORPUS)
-        st.caption(f"Loaded **{len(docs)}** preset documents on the global semiconductor supply chain.")
+        st.caption(
+            f"Loaded **{len(docs)}** preset documents on the global semiconductor supply chain."
+        )
         with st.expander("View documents"):
             for d in docs:
                 st.markdown(f"**`{d.doc_id}`**")
@@ -231,7 +240,7 @@ with tab_demo:
         custom_block = st.text_area(
             "Custom corpus — one document per `[doc:ID]` block",
             value="[doc:example_1]\nApple Inc. depends on TSMC for silicon.\n\n"
-                  "[doc:example_2]\nNVIDIA Corp. depends on TSMC for GPUs.",
+            "[doc:example_2]\nNVIDIA Corp. depends on TSMC for GPUs.",
             height=200,
         )
         docs = []
@@ -409,7 +418,7 @@ with tab_demo:
                 f"""
 <div class="{css_class}">
     <div>{verdict_html} &nbsp; <em>{c.claim.text}</em></div>
-    <div class="meta">cited: <code>{', '.join(c.claim.evidence_doc_ids) or '—'}</code> · coverage <strong>{c.coverage_ratio:.2f}</strong>{missing_html}</div>
+    <div class="meta">cited: <code>{", ".join(c.claim.evidence_doc_ids) or "—"}</code> · coverage <strong>{c.coverage_ratio:.2f}</strong>{missing_html}</div>
 </div>
 """,
                 unsafe_allow_html=True,
@@ -463,14 +472,18 @@ with tab_vs:
                 unsafe_allow_html=True,
             )
             st.metric(
-                "Claims surfaced", len(ver_g.claims),
+                "Claims surfaced",
+                len(ver_g.claims),
                 help="Sentences the graph-grounded answer makes.",
             )
             st.metric(
-                "Unsupported rate", f"{ver_g.unsupported_rate:.0%}",
+                "Unsupported rate",
+                f"{ver_g.unsupported_rate:.0%}",
                 help="Share of those claims not backed by the cited source — lower is better.",
             )
-            st.caption("Each retrieved item is a typed *edge*, so citations point at a specific fact.")
+            st.caption(
+                "Each retrieved item is a typed *edge*, so citations point at a specific fact."
+            )
 
         with col_f:
             st.markdown("#### 📚 Flat (BM25) RAG")
@@ -481,14 +494,18 @@ with tab_vs:
                 unsafe_allow_html=True,
             )
             st.metric(
-                "Documents surfaced", len(flat_hits),
+                "Documents surfaced",
+                len(flat_hits),
                 help="Whole documents BM25 returned for this question.",
             )
             st.metric(
-                "Top documents", ", ".join(h.doc_id for h in flat_hits[:3]) or "—",
+                "Top documents",
+                ", ".join(h.doc_id for h in flat_hits[:3]) or "—",
                 help="IDs of the highest-ranked documents BM25 retrieved.",
             )
-            st.caption("BM25 returns whole documents — the model still has to stitch the hops itself.")
+            st.caption(
+                "BM25 returns whole documents — the model still has to stitch the hops itself."
+            )
 
         st.divider()
         st.info(
@@ -524,25 +541,70 @@ with tab_method:
     st.markdown("#### RQ-H1 — Multi-hop QA accuracy (illustrative targets)")
     df_h1 = pd.DataFrame(
         [
-            {"System": "Flat dense RAG (baseline)", "HotpotQA EM": 0.41, "2WikiMH EM": 0.36, "MuSiQue EM": 0.21, "Avg": 0.327},
-            {"System": "Hybrid BM25+dense",          "HotpotQA EM": 0.46, "2WikiMH EM": 0.42, "MuSiQue EM": 0.26, "Avg": 0.380},
-            {"System": "GraphRAG",                    "HotpotQA EM": 0.51, "2WikiMH EM": 0.50, "MuSiQue EM": 0.34, "Avg": 0.450},
-            {"System": "GraphRAG + reranker ★",       "HotpotQA EM": 0.55, "2WikiMH EM": 0.53, "MuSiQue EM": 0.38, "Avg": 0.487},
+            {
+                "System": "Flat dense RAG (baseline)",
+                "HotpotQA EM": 0.41,
+                "2WikiMH EM": 0.36,
+                "MuSiQue EM": 0.21,
+                "Avg": 0.327,
+            },
+            {
+                "System": "Hybrid BM25+dense",
+                "HotpotQA EM": 0.46,
+                "2WikiMH EM": 0.42,
+                "MuSiQue EM": 0.26,
+                "Avg": 0.380,
+            },
+            {
+                "System": "GraphRAG",
+                "HotpotQA EM": 0.51,
+                "2WikiMH EM": 0.50,
+                "MuSiQue EM": 0.34,
+                "Avg": 0.450,
+            },
+            {
+                "System": "GraphRAG + reranker ★",
+                "HotpotQA EM": 0.55,
+                "2WikiMH EM": 0.53,
+                "MuSiQue EM": 0.38,
+                "Avg": 0.487,
+            },
         ]
     )
     st.dataframe(
-        df_h1.style.format({"HotpotQA EM": "{:.2f}", "2WikiMH EM": "{:.2f}", "MuSiQue EM": "{:.2f}", "Avg": "{:.2f}"}),
+        df_h1.style.format(
+            {
+                "HotpotQA EM": "{:.2f}",
+                "2WikiMH EM": "{:.2f}",
+                "MuSiQue EM": "{:.2f}",
+                "Avg": "{:.2f}",
+            }
+        ),
         width="stretch",
         hide_index=True,
     )
-    st.caption("EM = exact match on multi-hop QA benchmarks. ★ = best in column. Illustrative targets.")
+    st.caption(
+        "EM = exact match on multi-hop QA benchmarks. ★ = best in column. Illustrative targets."
+    )
 
     st.markdown("#### RQ-H2 — Citation faithfulness (illustrative targets)")
     df_h2 = pd.DataFrame(
         [
-            {"System": "Flat dense + naive cite",    "Citation precision": 0.62, "Unsupported rate": 0.34},
-            {"System": "GraphRAG + naive cite",      "Citation precision": 0.71, "Unsupported rate": 0.22},
-            {"System": "GraphRAG + NLI verifier ★",  "Citation precision": 0.89, "Unsupported rate": 0.09},
+            {
+                "System": "Flat dense + naive cite",
+                "Citation precision": 0.62,
+                "Unsupported rate": 0.34,
+            },
+            {
+                "System": "GraphRAG + naive cite",
+                "Citation precision": 0.71,
+                "Unsupported rate": 0.22,
+            },
+            {
+                "System": "GraphRAG + NLI verifier ★",
+                "Citation precision": 0.89,
+                "Unsupported rate": 0.09,
+            },
         ]
     )
     st.dataframe(
@@ -550,7 +612,9 @@ with tab_method:
         width="stretch",
         hide_index=True,
     )
-    st.caption("NLI verifier = DeBERTa-v3-MNLI per-claim entailment check. ★ = best in column. Illustrative targets.")
+    st.caption(
+        "NLI verifier = DeBERTa-v3-MNLI per-claim entailment check. ★ = best in column. Illustrative targets."
+    )
 
     st.markdown("#### RQ-H3 — Where GraphRAG underperforms (hypothesis)")
     st.warning(

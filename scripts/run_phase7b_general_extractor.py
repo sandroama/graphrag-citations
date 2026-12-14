@@ -119,13 +119,24 @@ def _run_general(item: HotpotExample, top_k: int) -> dict:
     }
 
 
-def _delta_block(base_pq: PerQuestion, gen_pq: PerQuestion, base_recall: list[float],
-                 gen_recall: list[float], n_boot: int, seed: int,
-                 n_cited_base: int, n_cited_gen: int, n: int, base_name: str) -> dict:
+def _delta_block(
+    base_pq: PerQuestion,
+    gen_pq: PerQuestion,
+    base_recall: list[float],
+    gen_recall: list[float],
+    n_boot: int,
+    seed: int,
+    n_cited_base: int,
+    n_cited_gen: int,
+    n: int,
+    base_name: str,
+) -> dict:
     """Paired bootstrap CIs for (general − baseline), same machinery/gating as Phase 7."""
     rng = random.Random(seed)
     if min(n_cited_base, n_cited_gen) >= 5:
-        cite_ci: dict = _bootstrap_delta(base_pq, gen_pq, "citation_precision", n_boot, rng).as_dict()
+        cite_ci: dict = _bootstrap_delta(
+            base_pq, gen_pq, "citation_precision", n_boot, rng
+        ).as_dict()
     else:
         cite_ci = {
             "point_estimate": None,
@@ -199,7 +210,9 @@ def run(data_path: Path, top_k: int, n_boot: int, seed: int) -> dict:
     agg_gen = m.as_dict()
     lat = [q["graphrag_general"]["latency_ms"] for q in per_question]
     agg_gen["latency_avg_ms"] = round(sum(lat) / len(lat), 2)
-    agg_gen["n_questions_cited"] = sum(1 for q in per_question if q["graphrag_general"]["cited_doc_ids"])
+    agg_gen["n_questions_cited"] = sum(
+        1 for q in per_question if q["graphrag_general"]["cited_doc_ids"]
+    )
 
     gen_edges_total = sum(q["graphrag_general"]["n_edges_built"] for q in per_question)
     diagnostics = {
@@ -238,14 +251,28 @@ def run(data_path: Path, top_k: int, n_boot: int, seed: int) -> dict:
 
     deltas = {
         "general_minus_flat": _delta_block(
-            flat_pq, gen_pq, flat_recall, gen_recall, n_boot, seed,
+            flat_pq,
+            gen_pq,
+            flat_recall,
+            gen_recall,
+            n_boot,
+            seed,
             phase7["aggregates"]["flat_bm25"]["n_questions_cited"],
-            agg_gen["n_questions_cited"], n, "flat_bm25",
+            agg_gen["n_questions_cited"],
+            n,
+            "flat_bm25",
         ),
         "general_minus_regex_graphrag": _delta_block(
-            regex_pq, gen_pq, regex_recall, gen_recall, n_boot, seed,
+            regex_pq,
+            gen_pq,
+            regex_recall,
+            gen_recall,
+            n_boot,
+            seed,
             phase7["aggregates"]["graphrag"]["n_questions_cited"],
-            agg_gen["n_questions_cited"], n, "graphrag (regex)",
+            agg_gen["n_questions_cited"],
+            n,
+            "graphrag (regex)",
         ),
     }
 

@@ -37,9 +37,7 @@ class DenseRetriever:
         self._embeddings: np.ndarray | None = None
 
     @classmethod
-    def from_docs(
-        cls, docs: Sequence[Document], model_name: str = DEFAULT_MODEL
-    ) -> DenseRetriever:
+    def from_docs(cls, docs: Sequence[Document], model_name: str = DEFAULT_MODEL) -> DenseRetriever:
         r = cls(docs, model_name=model_name)
         r._ensure_index()
         return r

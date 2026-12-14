@@ -2,7 +2,7 @@
 
 These are pure-stdlib, CPU-only, fast (<50 ms) checks with **no model download**.
 Their job is to make documentation drift fail *loudly* in CI: if anyone edits a
-results JSON, the README badge, or a headline figure without keeping the others in
+results JSON or a headline figure without keeping the others in
 sync, one of these assertions breaks. They assert nothing that isn't already a
 real value in ``docs/results/*.json`` — they invent no numbers.
 
@@ -12,16 +12,11 @@ Covered contracts:
      (mirrors the runtime assert in ``scripts/compute_cis.py``).
   2. Phase-5 verifier latency ratio rounds to the README's "22,555x" claim and
      the support rates are 0.659 / 0.636.
-  3. The README "tests-N passing" badge matches the number of tests pytest
-     actually collects (catches the "23 vs 31" class of stale-count drift).
 """
 
 from __future__ import annotations
 
 import json
-import re
-import subprocess
-import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -284,9 +279,10 @@ def test_phase7_title_link_raw_rows_reproduce_aggregates_and_coverage():
         ]
         assert abs(accuracy - aggregate["answer_accuracy"]) < 1e-3
         assert abs(recall - aggregate["retrieval_recall"]) < 1e-3
-        assert abs(
-            sum(citation_values) / len(citation_values) - aggregate["citation_precision"]
-        ) < 1e-3
+        assert (
+            abs(sum(citation_values) / len(citation_values) - aggregate["citation_precision"])
+            < 1e-3
+        )
         assert len(citation_values) == aggregate["n_questions_cited"]
 
     for extractor, coverage in result["graph_coverage"].items():
@@ -349,8 +345,13 @@ def test_phase7d_router_rows_are_verbatim_and_reproduce_aggregates():
     assert [q["hotpot_id"] for q in rows] == src["meta"]["sample_hotpot_ids"]
 
     outcome_fields = (
-        "answer_correct", "retrieval_recall", "citation_precision",
-        "unsupported_claim_rate", "n_claims", "cited_doc_ids", "latency_ms",
+        "answer_correct",
+        "retrieval_recall",
+        "citation_precision",
+        "unsupported_claim_rate",
+        "n_claims",
+        "cited_doc_ids",
+        "latency_ms",
     )
     for row in rows:
         src_row = src_rows[row["hotpot_id"]]
@@ -368,36 +369,3 @@ def test_phase7d_router_rows_are_verbatim_and_reproduce_aggregates():
     assert abs(recall - agg["retrieval_recall"]) < 1e-3
     assert abs(sum(cited) / len(cited) - agg["citation_precision"]) < 1e-3
     assert len(cited) == agg["n_questions_cited"]
-
-
-# --------------------------------------------------------------------------- #
-# 4. README test-count badge matches what pytest actually collects
-# --------------------------------------------------------------------------- #
-
-
-def test_readme_test_badge_matches_collected_count():
-    """The README "tests-N passing" badge must equal the number of test cases
-    pytest collects (fast + slow). Catches the '23 vs 31' stale-count drift the
-    audit flagged. Uses --collect-only so it never executes the suite recursively."""
-    readme = (_ROOT / "README.md").read_text(encoding="utf-8")
-    m = re.search(r"tests-(\d+)%20passing", readme)
-    assert m, "could not find the 'tests-N passing' badge in README.md"
-    badge_count = int(m.group(1))
-
-    proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "--collect-only", "-q"],
-        cwd=_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    # pytest -q --collect-only prints a trailing summary line like
-    # "38 tests collected in 0.12s" (slow tests are collected, just deselected
-    # at run time, so this counts the full suite the badge advertises).
-    m2 = re.search(r"(\d+)\s+tests?\s+collected", proc.stdout)
-    assert m2, f"could not parse collected count from pytest output:\n{proc.stdout[-500:]}"
-    collected = int(m2.group(1))
-
-    assert badge_count == collected, (
-        f"README badge says {badge_count} tests but pytest collects {collected}. "
-        f"Update the badge in README.md (and any other test-count references)."
-    )

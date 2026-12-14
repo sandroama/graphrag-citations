@@ -16,9 +16,40 @@ from graphrag.ingestion.loader import Document
 
 _TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 _STOPWORDS = {
-    "the", "a", "an", "is", "are", "was", "were", "be", "to", "of", "in", "on",
-    "and", "or", "but", "for", "with", "by", "from", "as", "at", "that", "this",
-    "it", "its", "their", "they", "them", "we", "our", "i", "you", "he", "she",
+    "the",
+    "a",
+    "an",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "to",
+    "of",
+    "in",
+    "on",
+    "and",
+    "or",
+    "but",
+    "for",
+    "with",
+    "by",
+    "from",
+    "as",
+    "at",
+    "that",
+    "this",
+    "it",
+    "its",
+    "their",
+    "they",
+    "them",
+    "we",
+    "our",
+    "i",
+    "you",
+    "he",
+    "she",
 }
 
 
@@ -59,7 +90,9 @@ def verify(answer: Answer, docs: list[Document], threshold: float = 0.7) -> Veri
         claim_tokens = _content_tokens(claim.text)
 
         if not claim_tokens:
-            verified.append(VerifiedClaim(claim, supported=True, coverage_ratio=1.0, missing_tokens=[]))
+            verified.append(
+                VerifiedClaim(claim, supported=True, coverage_ratio=1.0, missing_tokens=[])
+            )
             continue
 
         overlap = claim_tokens & cited_tokens

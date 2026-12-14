@@ -96,7 +96,9 @@ class CrossEncoderReranker:
             raise ImportError("sentence-transformers required for the reranker.") from e
         self._model = CrossEncoder(self._model_name)
 
-    def rerank(self, query: str, candidates: list, *, top_k: int | None = None) -> list[RerankedHit]:
+    def rerank(
+        self, query: str, candidates: list, *, top_k: int | None = None
+    ) -> list[RerankedHit]:
         if not candidates:
             return []
         self._ensure_loaded()

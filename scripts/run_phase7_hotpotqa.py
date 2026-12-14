@@ -174,25 +174,18 @@ def _aggregate_graph_diagnostics(rows: list[dict], extractor: str) -> dict:
         "mean_triples": round(_mean(rows, extractor, "n_triples"), 4),
         "mean_nodes": round(_mean(rows, extractor, "n_nodes"), 4),
         "graph_nonempty_rate": round(
-            sum(row["graph_diagnostics"][extractor]["n_triples"] > 0 for row in rows)
-            / len(rows),
+            sum(row["graph_diagnostics"][extractor]["n_triples"] > 0 for row in rows) / len(rows),
             4,
         ),
-        "question_anchor_rate": round(
-            _mean(rows, extractor, "question_anchor_found"), 4
-        ),
+        "question_anchor_rate": round(_mean(rows, extractor, "question_anchor_found"), 4),
         "mean_document_provenance_coverage": round(
             _mean(rows, extractor, "document_provenance_coverage"), 4
         ),
         "mean_gold_title_node_coverage": round(
             _mean(rows, extractor, "gold_title_node_coverage"), 4
         ),
-        "mean_largest_component_ratio": round(
-            _mean(rows, extractor, "largest_component_ratio"), 4
-        ),
-        "gold_docs_connected_rate": round(
-            _mean(rows, extractor, "gold_docs_connected"), 4
-        ),
+        "mean_largest_component_ratio": round(_mean(rows, extractor, "largest_component_ratio"), 4),
+        "gold_docs_connected_rate": round(_mean(rows, extractor, "gold_docs_connected"), 4),
         "mean_inter_document_title_links": round(
             _mean(rows, extractor, "inter_document_title_links"), 4
         ),
@@ -237,9 +230,7 @@ def _paired_delta(
                     f"({left}={left_n}, {right}={right_n})"
                 ),
             }
-    return _bootstrap_delta(
-        left_pq, right_pq, bootstrap_metric, n_boot, rng
-    ).as_dict()
+    return _bootstrap_delta(left_pq, right_pq, bootstrap_metric, n_boot, rng).as_dict()
 
 
 def run(
@@ -389,7 +380,7 @@ def write_outputs(result: dict, json_path: Path, md_path: Path) -> None:
     title = "Phase 7 — HotpotQA extractor ablation"
     markdown = f"""# {title}
 
-> Controlled, deterministic **n={meta['n_questions']}** run (seed={meta['sample_seed']})
+> Controlled, deterministic **n={meta["n_questions"]}** run (seed={meta["sample_seed"]})
 > on HotpotQA distractor dev. Raw predictions, citations, graph diagnostics, and sampled
 > ids are in [`{json_path.name}`]({json_path.name}). No LLM or API calls.
 

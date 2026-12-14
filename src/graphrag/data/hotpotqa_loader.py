@@ -77,8 +77,8 @@ class HotpotExample:
     qa: QAExample
     documents: list[Document]
     hotpot_id: str
-    qa_type: str | None = None      # "comparison" | "bridge" (HotpotQA "type" field)
-    level: str | None = None        # "easy" | "medium" | "hard" (HotpotQA "level")
+    qa_type: str | None = None  # "comparison" | "bridge" (HotpotQA "type" field)
+    level: str | None = None  # "easy" | "medium" | "hard" (HotpotQA "level")
 
 
 def _paragraph_to_document(title: str, sentences: list[str]) -> Document:
@@ -107,9 +107,7 @@ def _item_to_example(item: dict[str, Any]) -> HotpotExample:
     if not question or not answer:
         raise ValueError(f"HotpotQA item {item.get('_id')!r} has empty question/answer")
 
-    documents = [
-        _paragraph_to_document(title, sentences) for title, sentences in item["context"]
-    ]
+    documents = [_paragraph_to_document(title, sentences) for title, sentences in item["context"]]
 
     # supporting_facts is a list of [paragraph_title, sentence_index]; the gold
     # *document* set is the unique titles (order-preserved).

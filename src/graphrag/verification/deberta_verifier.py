@@ -78,7 +78,9 @@ class DeBERTaVerifier:
                 continue
             scores = self._model.predict([(cited_text, claim.text)])[0]
             probs = self._softmax3([float(s) for s in scores])
-            ent_prob = probs[1]   # cross-encoder/nli-deberta-v3-base label order: [contradiction, entailment, neutral]
+            ent_prob = probs[
+                1
+            ]  # cross-encoder/nli-deberta-v3-base label order: [contradiction, entailment, neutral]
             verified.append(
                 VerifiedClaim(
                     claim,
