@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "graphrag-citations — GraphRAG + Citation-Grounded QA"
+title: "graphrag-citations: Graph vs. Flat Retrieval for Cited QA"
 message: "If you use this software, please cite it as below."
 type: software
 authors:
@@ -11,12 +11,10 @@ license: MIT
 url: "https://github.com/sandroama/graphrag-citations"
 version: "0.1.0"
 abstract: >-
-  A retrieval system that builds an entity-relationship graph from a corpus,
-  uses graph-aware retrieval for multi-hop questions, and verifies that every
-  cited claim is supported by the cited evidence. Built around four
-  pre-registered research questions covering multi-hop QA accuracy,
-  citation faithfulness, GraphRAG underperformance modes, and reranker
-  contribution.
+  A deterministic study of when graph retrieval helps citation-grounded question answering,
+  on a seed-0 sample of 500 HotpotQA distractor questions. Against a flat BM25 baseline that
+  cites its top 2 hits, entity-anchored graph expansion matched it rather than beat it; an
+  earlier 30-point gain came from a top-8 baseline.
 keywords:
   - graph rag
   - knowledge graph
