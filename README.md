@@ -14,7 +14,7 @@
 
 ---
 
-This repo is a study of one question: when does retrieving over a graph of documents help citation-grounded question answering, and when does it only look better because the baseline is weak? The pipeline is deterministic and uses no LLM, so every number reproduces exactly. It runs on a seed-0 sample of 500 questions from the 7,405-item HotpotQA distractor dev set (about 10 paragraphs per question) and compares flat BM25 retrieval with entity-anchored graph expansion built by three different extractors. The main finding is negative: a 30-point citation-precision gain for the title-link graph came from comparing against a flat baseline that cited its top 8 hits when only 2 paragraphs are relevant. Against a flat baseline that cites its top 2, graph retrieval matched it (−0.8 points, paired 95% CI includes zero) rather than beat it. It is an experiment harness, not a question-answering product, and it is not Microsoft's GraphRAG.
+This repo is a study of one question: when does retrieving over a graph of documents help citation-grounded question answering, and when does it only look better because the baseline is weak? Retrieval is deterministic for a fixed sample and uses no LLM. Timings vary by machine. It runs on a seed-0 sample of 500 questions from the 7,405-item HotpotQA distractor dev set (about 10 paragraphs per question) and compares flat BM25 retrieval with entity-anchored graph expansion built by three different extractors. The main finding is negative: a 30-point citation-precision gain for the title-link graph came from comparing against a flat baseline that cited its top 8 hits when only 2 paragraphs are relevant. Against a flat baseline that cites its top 2, graph retrieval matched it (−0.8 points, paired 95% CI includes zero) rather than beat it. It is an experiment harness, not a question-answering product, and it is not Microsoft's GraphRAG.
 
 ## Results
 
@@ -29,7 +29,7 @@ All numbers are on the same 500 HotpotQA questions, from a deterministic pipelin
 | k = 3 | 0.409 | +11.2 points |
 | k = 8 | 0.221 | +30.0 points (the earlier headline) |
 
-The title-link graph's 0.521 is conditional on the 356 questions where it cited anything; it is not performance over all 500. The top-k baseline result file (`phase8_flat_topk_baseline`) is not yet committed to this public repo; the k = 8 row matches [`phase7_hotpotqa_extractor_ablation.json`](docs/results/phase7_hotpotqa_extractor_ablation.json).
+The title-link graph's 0.521 is conditional on the 356 questions where it cited anything; it is not performance over all 500. The [top-k baseline table](docs/results/phase8_flat_topk_baseline.md) links to the [raw results](docs/results/phase8_flat_topk_baseline.json). The k = 8 citation precision and retrieval recall match [`phase7_hotpotqa_extractor_ablation.json`](docs/results/phase7_hotpotqa_extractor_ablation.json).
 
 **2. The regex extractor does not transfer.** The corporate-relation regex extractor (`depends_on` / `supplies` / `acquired`) built 105 edges across about 5,000 paragraphs, anchored a question entity on 3.2% of questions, connected both gold documents on 0%, and cited on only 16 of 500 questions ([`phase7_hotpotqa.json`](docs/results/phase7_hotpotqa.json)). This undid an earlier 20-question result (citation precision 0.23 → 0.49) measured on an 8-document corpus and questions written by the author; see [the 20-question pilot](#20-question-pilot-synthetic-corpus).
 
