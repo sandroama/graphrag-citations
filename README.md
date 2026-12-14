@@ -45,7 +45,7 @@ The title-link graph's 0.521 is conditional on the 356 questions where it cited 
 
 ### 20-question pilot (synthetic corpus)
 
-The first measurement used `SEMICONDUCTOR_CORPUS`: 8 hand-written documents and 20 questions written by the author. On it, graph retrieval raised citation precision from 0.23 to 0.49 (+26 points, paired 95% CI [+9.0, +45.6]) while substring answer presence fell from 1.00 to 0.50 ([`phase4_multi_hop.json`](docs/results/phase4_multi_hop.json), [analysis](docs/results/phase4_analysis.md)). That result did not transfer to HotpotQA (finding 2) and is kept here as the starting point of the study, not as a headline.
+The first measurement used `SEMICONDUCTOR_CORPUS`: 8 hand-written documents and 20 questions written by the author. On it, graph retrieval raised citation precision from 0.23 to 0.49 (paired 95% CI [+9.0, +45.6]) while substring answer presence fell from 1.00 to 0.50 ([`phase4_multi_hop.json`](docs/results/phase4_multi_hop.json), [analysis](docs/results/phase4_analysis.md)). That result did not transfer to HotpotQA (finding 2) and is kept here as the starting point of the study, not as a headline.
 
 *Next steps: rerun the frozen 500 questions with a real answer generator and official exact-match/F1 scoring, test the router on question IDs it has never seen, and run the LLM extractor. See [NEXT_STEPS.md](NEXT_STEPS.md).*
 
@@ -62,7 +62,7 @@ pip install -e ".[dev,ui]"
 
 # 2. Verify end-to-end: corpus → graph → multi-hop QA → claim verification
 make smoke      # builds a 21-entity graph, runs hand-labeled QA, verifies citations
-make test       # test count is locked to this README badge by CI
+make test
 
 # 3. Reproduce the measured numbers
 python -m graphrag.evaluation.multi_hop_benchmark   # the 20-question synthetic pilot table
