@@ -75,18 +75,20 @@ def test_evaluate_edge_cases_and_citation_conditioning():
         claims = [Claim(text=text, evidence_doc_ids=cited)] if cited else []
         return VerifiedAnswer(
             answer=Answer(text=text, claims=claims),
-            claims=[VerifiedClaim(c, supported=True, coverage_ratio=1.0, missing_tokens=[])
-                    for c in claims],
+            claims=[
+                VerifiedClaim(c, supported=True, coverage_ratio=1.0, missing_tokens=[])
+                for c in claims
+            ],
         )
 
     examples = [
-        QAExample("q1", ["gold"], ["d1"]),          # cites d1: precision 1.0
-        QAExample("q2", ["gold"], ["d1", "d2"]),    # cites nothing: excluded
+        QAExample("q1", ["gold"], ["d1"]),  # cites d1: precision 1.0
+        QAExample("q2", ["gold"], ["d1", "d2"]),  # cites nothing: excluded
     ]
     predictions = [_pred("gold found", ["d1"]), _pred("No relevant evidence found.", [])]
     m = evaluate(examples, predictions)
     # Conditional on the 1 cited question, NOT 0.5 over both:
     assert m.citation_precision == 1.0
-    assert m.answer_accuracy == 0.5          # substring "gold" only in q1's text
-    assert m.retrieval_recall == 0.5         # (1/1 + 0/2) / 2
-    assert m.unsupported_claim_rate == 0.0   # zero-claim answers count as 0, not NaN
+    assert m.answer_accuracy == 0.5  # substring "gold" only in q1's text
+    assert m.retrieval_recall == 0.5  # (1/1 + 0/2) / 2
+    assert m.unsupported_claim_rate == 0.0  # zero-claim answers count as 0, not NaN

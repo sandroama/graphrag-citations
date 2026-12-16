@@ -107,7 +107,10 @@ class RegexExtractor(EntityExtractor):
         text = doc.text
 
         for m in _DEPENDS_RE.finditer(text):
-            head_match = re.search(rf"\b({_COMPANY_TOKEN}(?:\s+{_COMPANY_TOKEN})?)", text[: m.start()][::-1][:200][::-1])
+            head_match = re.search(
+                rf"\b({_COMPANY_TOKEN}(?:\s+{_COMPANY_TOKEN})?)",
+                text[: m.start()][::-1][:200][::-1],
+            )
             head = head_match.group(1) if head_match else "Unknown"
             tail = m.group(1).strip()
             triples.append(
@@ -246,9 +249,7 @@ class TitleLinkExtractor(EntityExtractor):
                         relation="mentions_title",
                         tail=target_title,
                         doc_id=source_doc.doc_id,
-                        evidence_span=_evidence_window(
-                            source_doc.text, match.start(), match.end()
-                        ),
+                        evidence_span=_evidence_window(source_doc.text, match.start(), match.end()),
                     )
                 )
 

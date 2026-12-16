@@ -53,16 +53,12 @@ def main() -> int:
 
     triples = RegexExtractor().extract_many(docs)
     store = GraphStore.from_triples(triples)
-    logger.info(
-        f"extracted {len(triples)} triples; graph has {len(store.nodes)} entities"
-    )
+    logger.info(f"extracted {len(triples)} triples; graph has {len(store.nodes)} entities")
 
     predictions = []
     for example in GOLD_QA:
         hits = graph_retrieve(example.question, store, top_k=10)
-        predictions.append(
-            verify(generate_from_graph_hits(example.question, hits), docs)
-        )
+        predictions.append(verify(generate_from_graph_hits(example.question, hits), docs))
 
     metrics = evaluate(GOLD_QA, predictions)
     logger.info("metrics:\n" + summary_table(metrics))

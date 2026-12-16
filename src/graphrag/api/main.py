@@ -36,7 +36,7 @@ app = FastAPI(
 
 # ---- in-memory state (sufficient for the demo)
 _state: dict[str, Any] = {
-    "docs": [],     # list[Document]
+    "docs": [],  # list[Document]
     "store": GraphStore(),
 }
 

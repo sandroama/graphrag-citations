@@ -22,7 +22,7 @@ from graphrag.verification.nli_verifier import VerifiedAnswer
 @dataclass
 class QAExample:
     question: str
-    gold_answers: list[str]       # any of these substrings counts as correct
+    gold_answers: list[str]  # any of these substrings counts as correct
     gold_doc_ids: list[str]
 
 
@@ -85,7 +85,9 @@ def evaluate(
         n_examples=n,
         answer_accuracy=answer_correct / n,
         retrieval_recall=recall_sum / n,
-        citation_precision=(citation_precision_sum / citation_precision_n) if citation_precision_n else 0.0,
+        citation_precision=(citation_precision_sum / citation_precision_n)
+        if citation_precision_n
+        else 0.0,
         unsupported_claim_rate=unsupported_sum / n,
     )
 

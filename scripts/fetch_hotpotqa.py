@@ -29,8 +29,19 @@ _HF_URL = (
 def _curl(url: str, dest: Path, timeout: int) -> bool:
     dest.parent.mkdir(parents=True, exist_ok=True)
     proc = subprocess.run(
-        ["curl", "-sL", "--connect-timeout", "30", "--max-time", str(timeout),
-         "--max-filesize", "300000000", "-o", str(dest), url]
+        [
+            "curl",
+            "-sL",
+            "--connect-timeout",
+            "30",
+            "--max-time",
+            str(timeout),
+            "--max-filesize",
+            "300000000",
+            "-o",
+            str(dest),
+            url,
+        ]
     )
     return proc.returncode == 0 and dest.exists() and dest.stat().st_size > 0
 
@@ -46,8 +57,7 @@ def _row_to_original_schema(row: dict) -> dict:
         "type": row["type"],
         "level": row["level"],
         "supporting_facts": [
-            [title, int(sent_id)]
-            for title, sent_id in zip(sf["title"], sf["sent_id"], strict=True)
+            [title, int(sent_id)] for title, sent_id in zip(sf["title"], sf["sent_id"], strict=True)
         ],
         "context": [
             [title, list(sentences)]
@@ -78,8 +88,10 @@ def main() -> int:
     items = [_row_to_original_schema(row) for row in table.to_pylist()]
     _OUT.write_text(json.dumps(items), encoding="utf-8")
     parquet.unlink()  # keep only the canonical-schema JSON
-    print(f"wrote {_OUT} ({_OUT.stat().st_size / 1e6:.1f} MB, {len(items)} items, "
-          "converted from HF parquet to the original schema)")
+    print(
+        f"wrote {_OUT} ({_OUT.stat().st_size / 1e6:.1f} MB, {len(items)} items, "
+        "converted from HF parquet to the original schema)"
+    )
     return 0
 
 

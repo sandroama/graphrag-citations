@@ -94,9 +94,7 @@ def _aggregate(rows: list[dict]) -> dict:
         "answer_accuracy": round(sum(1 for r in rows if r["answer_correct"]) / n, 4),
         "retrieval_recall": round(sum(r["retrieval_recall"] for r in rows) / n, 4),
         "citation_precision": round(sum(cited) / len(cited), 4) if cited else 0.0,
-        "unsupported_claim_rate": round(
-            sum(r["unsupported_claim_rate"] for r in rows) / n, 4
-        ),
+        "unsupported_claim_rate": round(sum(r["unsupported_claim_rate"] for r in rows) / n, 4),
         "latency_avg_ms": round(sum(r["latency_ms"] for r in rows) / n, 2),
         "n_questions_cited": len(cited),
     }
@@ -129,9 +127,7 @@ def _pq(rows: list[dict]) -> tuple[PerQuestion, list[float]]:
     return pq, [r["retrieval_recall"] for r in rows]
 
 
-def _delta_block(
-    base_rows: list[dict], router_rows: list[dict], n_boot: int, seed: int
-) -> dict:
+def _delta_block(base_rows: list[dict], router_rows: list[dict], n_boot: int, seed: int) -> dict:
     """Paired bootstrap CIs for (router − baseline), Phase-7 machinery/conventions."""
     rng = random.Random(seed)
     base_pq, base_recall = _pq(base_rows)
@@ -208,9 +204,7 @@ def run(n_boot: int, seed: int) -> dict:
         },
         "routing": {
             "rule": _RULE,
-            "n_routed_title_link": sum(
-                1 for r in per_question if r["routed_to"] == _ROUTE_ON
-            ),
+            "n_routed_title_link": sum(1 for r in per_question if r["routed_to"] == _ROUTE_ON),
             "n_routed_flat": sum(1 for r in per_question if r["routed_to"] == _FALLBACK),
         },
         "aggregates": {
@@ -219,9 +213,7 @@ def run(n_boot: int, seed: int) -> dict:
             _ROUTER: _aggregate(per_question),
         },
         "paired_deltas": {
-            f"{_ROUTER}_minus_{_FALLBACK}": _delta_block(
-                flat_rows, per_question, n_boot, seed
-            ),
+            f"{_ROUTER}_minus_{_FALLBACK}": _delta_block(flat_rows, per_question, n_boot, seed),
             f"{_ROUTER}_minus_{_ROUTE_ON}": _delta_block(
                 title_rows, per_question, n_boot, seed + 10_000
             ),

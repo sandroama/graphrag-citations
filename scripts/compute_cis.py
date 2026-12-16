@@ -91,7 +91,7 @@ _REPRO_TOL = 1e-6
 class PerQuestion:
     """Per-question signals for one variant, in benchmark order."""
 
-    answer_correct: list[float]          # 1.0 / 0.0 per question (substring accuracy)
+    answer_correct: list[float]  # 1.0 / 0.0 per question (substring accuracy)
     citation_precision: list[float | None]  # None == question cited nothing (excluded from mean)
 
     def acc_mean(self) -> float:
@@ -112,9 +112,7 @@ def _per_question(runner, examples, docs) -> PerQuestion:
     citation_precision: list[float | None] = []
     for ex, pred in zip(examples, verified, strict=True):
         text_l = pred.answer.text.lower()
-        answer_correct.append(
-            1.0 if any(g.lower() in text_l for g in ex.gold_answers) else 0.0
-        )
+        answer_correct.append(1.0 if any(g.lower() in text_l for g in ex.gold_answers) else 0.0)
         cited = {d for c in pred.claims for d in c.claim.evidence_doc_ids}
         gold = set(ex.gold_doc_ids)
         if cited:
@@ -249,8 +247,7 @@ def _assert_reproduces(flat: PerQuestion, graph: PerQuestion) -> dict[str, dict]
     if failures:
         raise SystemExit(
             "ABORT: recomputed Phase-4 aggregates do not match the canonical "
-            "results file; refusing to emit confidence intervals.\n  "
-            + "\n  ".join(failures)
+            "results file; refusing to emit confidence intervals.\n  " + "\n  ".join(failures)
         )
     return committed
 

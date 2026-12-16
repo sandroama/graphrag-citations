@@ -44,10 +44,7 @@ def test_parenthetical_title_alias_matches_but_short_aliases_are_ignored():
         for triple in TitleLinkExtractor().extract_many(docs)
         if triple.relation == "mentions_title"
     ]
-    assert any(
-        triple.head == "Astronomy" and triple.tail == "Mercury (planet)"
-        for triple in links
-    )
+    assert any(triple.head == "Astronomy" and triple.tail == "Mercury (planet)" for triple in links)
     assert not any(triple.tail == "A" for triple in links)
 
 
@@ -70,7 +67,9 @@ def test_title_link_generation_emits_verifiable_source_evidence_not_metadata_cla
         _doc("Beta River", "Beta River is a fictional waterway."),
     ]
     triples = TitleLinkExtractor().extract_many(docs)
-    hits = graph_retrieve("What connects Alpha Observatory to Beta River?", GraphStore.from_triples(triples), top_k=8)
+    hits = graph_retrieve(
+        "What connects Alpha Observatory to Beta River?", GraphStore.from_triples(triples), top_k=8
+    )
 
     answer = generate_from_graph_hits("What connects them?", hits)
     verified = verify(answer, docs)

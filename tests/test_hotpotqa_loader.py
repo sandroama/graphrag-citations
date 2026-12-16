@@ -131,9 +131,7 @@ def test_loaded_examples_feed_the_eval_harness():
     for ex in examples:
         ans = Answer(
             text=ex.qa.gold_answers[0],
-            claims=[
-                Claim(text=ex.qa.gold_answers[0], evidence_doc_ids=list(ex.qa.gold_doc_ids))
-            ],
+            claims=[Claim(text=ex.qa.gold_answers[0], evidence_doc_ids=list(ex.qa.gold_doc_ids))],
         )
         predictions.append(verify(ans, ex.documents))
 
@@ -170,8 +168,7 @@ def test_malformed_item_fails_loudly():
 # --------------------------------------------------------------------------- #
 
 _REAL_DEV = (
-    Path(__file__).resolve().parents[1]
-    / "data" / "hotpotqa" / "hotpot_dev_distractor_v1.json"
+    Path(__file__).resolve().parents[1] / "data" / "hotpotqa" / "hotpot_dev_distractor_v1.json"
 )
 
 
